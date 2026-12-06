@@ -1,0 +1,6 @@
+{
+  "name": "LAPORIN",
+  "description": "Prototype platform pelaporan masalah fasilitas umum berbasis HTML5, CSS3, Vanilla JavaScript, dan penyimpanan lokal browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

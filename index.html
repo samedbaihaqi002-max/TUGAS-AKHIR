@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LAPORIN — Platform Pelaporan Masalah Fasilitas Umum</title>
+    <meta
+      name="description"
+      content="Prototype platform pelaporan masalah fasilitas umum berbasis HTML5, CSS3, Vanilla JavaScript, dan penyimpanan lokal browser."
+    />
+    <meta property="og:title" content="LAPORIN — Platform Pelaporan Masalah Fasilitas Umum" />
+    <meta
+      property="og:description"
+      content="Prototype platform pelaporan masalah fasilitas umum berbasis HTML5, CSS3, Vanilla JavaScript, dan penyimpanan lokal browser."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+        <div class="sidebar-header">
+          <a href="#dashboard" class="brand-link" data-nav="dashboard">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M12 8v4" />
+                <path d="M12 16h.01" />
+              </svg>
+            </span>
+            <span class="brand-name">LAPORIN</span>
+          </a>
+          <button
+            type="button"
+            id="sidebar-close-btn"
+            class="icon-btn sidebar-close-btn"
+            aria-label="Tutup menu navigasi"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Menu Aplikasi">
+          <button type="button" class="nav-item active" data-route="dashboard">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="buat-laporan">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+            <span>Buat Laporan</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="daftar-laporan">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6" />
+              <line x1="8" y1="12" x2="21" y2="12" />
+              <line x1="8" y1="18" x2="21" y2="18" />
+              <line x1="3" y1="6" x2="3.01" y2="6" />
+              <line x1="3" y1="12" x2="3.01" y2="12" />
+              <line x1="3" y1="18" x2="3.01" y2="18" />
+            </svg>
+            <span>Daftar Laporan</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="statistik">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            <span>Statistik</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="admin">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>Panel Admin</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="pengaturan">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="prototype-note">
+            <p class="prototype-note-title">Simulasi Frontend</p>
+            <p class="prototype-note-desc">
+              Data tersimpan lokal di browser (LocalStorage) dan tidak dikirim ke instansi pemerintah maupun server.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="sidebar-toggle-btn"
+              class="icon-btn mobile-menu-btn"
+              aria-label="Buka menu navigasi"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <div class="topbar-title-group">
+              <span class="topbar-app-name">LAPORIN</span>
+              <span class="topbar-sep" aria-hidden="true">/</span>
+              <h1 id="topbar-page-title" class="topbar-page-title">Dashboard</h1>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <button
+              type="button"
+              id="theme-toggle-btn"
+              class="icon-btn"
+              aria-label="Ubah ke mode gelap"
+              title="Ubah Mode Tampilan"
+            >
+              <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+              <svg id="theme-icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+            </button>
+
+            <button type="button" id="header-create-btn" class="btn btn-primary btn-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Buat Laporan</span>
+            </button>
+
+            <button
+              type="button"
+              id="header-profile-btn"
+              class="profile-trigger"
+              title="Buka Pengaturan Profil"
+            >
+              <span id="header-avatar" class="avatar-circle">WR</span>
+              <span class="profile-meta">
+                <span id="header-user-name" class="profile-name">Warga Peduli</span>
+                <span id="header-user-role" class="profile-role">Pengguna Demo</span>
+              </span>
+            </button>
+          </div>
+        </header>
+
+        <main id="main-content" class="main-content">
+          <section id="view-dashboard" class="view-section active" aria-labelledby="dashboard-heading">
+            <div class="page-header">
+              <div>
+                <h2 id="dashboard-heading" class="page-title">Ringkasan Pelaporan</h2>
+                <p class="page-subtitle">
+                  Pantau perkembangan laporan masalah fasilitas umum yang tercatat di browser Anda.
+                </p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-secondary" data-nav="daftar-laporan">
+                  Lihat Semua Laporan
+                </button>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <article class="kpi-card">
+                <div class="kpi-label">Total Laporan</div>
+                <div id="kpi-total" class="kpi-value tabular-nums">0</div>
+                <div class="kpi-hint">Seluruh laporan tercatat</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-label">Laporan Baru</div>
+                <div id="kpi-new" class="kpi-value kpi-warning tabular-nums">0</div>
+                <div class="kpi-hint">Status menunggu verifikasi</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-label">Sedang Diproses</div>
+                <div id="kpi-process" class="kpi-value kpi-primary tabular-nums">0</div>
+                <div class="kpi-hint">Diverifikasi &amp; penanganan</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-label">Laporan Selesai</div>
+                <div id="kpi-done" class="kpi-value kpi-success tabular-nums">0</div>
+                <div class="kpi-hint">Tuntas ditindaklanjuti</div>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <section class="panel-card" aria-labelledby="dash-chart-title">
+                <div class="panel-header">
+                  <div>
+                    <h3 id="dash-chart-title" class="panel-title">Statistik Laporan per Kategori</h3>
+                    <p class="panel-subtitle">Distribusi jumlah laporan berdasarkan jenis fasilitas</p>
+                  </div>
+                  <button type="button" class="link-btn" data-nav="statistik">Detail Statistik</button>
+                </div>
+                <div id="dashboard-chart-container" class="chart-box"></div>
+              </section>
+
+              <section class="panel-card" aria-labelledby="dash-status-title">
+                <div class="panel-header">
+                  <div>
+                    <h3 id="dash-status-title" class="panel-title">Proporsi Status Penanganan</h3>
+                    <p class="panel-subtitle">Perbandingan tahapan penyelesaian laporan</p>
+                  </div>
+                </div>
+                <div id="dashboard-status-chart" class="chart-box"></div>
+              </section>
+            </div>
+
+            <section class="panel-card" aria-labelledby="dash-recent-title">
+              <div class="panel-header">
+                <div>
+                  <h3 id="dash-recent-title" class="panel-title">Laporan Terbaru</h3>
+                  <p class="panel-subtitle">Klik baris laporan untuk melihat detail dan riwayat status</p>
+                </div>
+                <button type="button" class="link-btn" data-nav="daftar-laporan">Semua Laporan</button>
+              </div>
+              <div id="dashboard-recent-container"></div>
+            </section>
+          </section>
+
+          <section id="view-buat-laporan" class="view-section" aria-labelledby="create-heading">
+            <div class="page-header">
+              <div>
+                <h2 id="create-heading" class="page-title">Buat Laporan Baru</h2>
+                <p class="page-subtitle">
+                  Laporkan kerusakan atau kendala fasilitas umum. Data disimpan lokal sebagai simulasi prototype.
+                </p>
+              </div>
+            </div>
+
+            <div class="form-layout">
+              <form id="create-report-form" class="panel-card report-form" novalidate>
+                <div class="form-notice">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="16" x2="12" y2="12" />
+                    <line x1="12" y1="8" x2="12.01" y2="8" />
+                  </svg>
+                  <p>
+                    <strong>Catatan Simulasi:</strong> Formulir ini merupakan prototype frontend. Laporan tersimpan di
+                    LocalStorage perangkat Anda dan tidak dikirimkan ke instansi pemerintah.
+                  </p>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group form-full">
+                    <label for="report-title" class="form-label">
+                      Judul Laporan <span class="required-mark">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="report-title"
+                      name="title"
+                      class="form-input"
+                      placeholder="Contoh: Jalan berlubang cukup dalam di depan SDN 02"
+                      maxlength="120"
+                      required
+                    />
+                    <div class="field-footer">
+                      <span id="error-title" class="field-error" role="alert"></span>
+                      <span class="field-hint">Minimal 5 karakter</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="report-category" class="form-label">
+                      Kategori Masalah <span class="required-mark">*</span>
+                    </label>
+                    <select id="report-category" name="category" class="form-select" required>
+                      <option value="">Pilih kategori...</option>
+                      <option value="Jalan Rusak">Jalan Rusak</option>
+                      <option value="Lampu Jalan Mati">Lampu Jalan Mati</option>
+                      <option value="Sampah Menumpuk">Sampah Menumpuk</option>
+                      <option value="Drainase Tersumbat">Drainase Tersumbat</option>
+                      <option value="Fasilitas Umum Rusak">Fasilitas Umum Rusak</option>
+                      <option value="Lainnya">Lainnya</option>
+                    </select>
+                    <span id="error-category" class="field-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="report-date-display" class="form-label">Tanggal Laporan (Otomatis)</label>
+                    <input
+                      type="text"
+                      id="report-date-display"
+                      class="form-input form-input-readonly tabular-nums"
+                      readonly
+                    />
+                    <span class="field-hint">Diisi otomatis sesuai waktu pengiriman</span>
+                  </div>
+
+                  <div class="form-group form-full">
+                    <label for="report-location" class="form-label">
+                      Lokasi Kejadian <span class="required-mark">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="report-location"
+                      name="location"
+                      class="form-input"
+                      placeholder="Contoh: Jl. Melati Raya RT 04/RW 02, Kel. Sukamaju"
+                      maxlength="160"
+                      required
+                    />
+                    <span id="error-location" class="field-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-group form-full">
+                    <label for="report-description" class="form-label">
+                      Deskripsi Masalah <span class="required-mark">*</span>
+                    </label>
+                    <textarea
+                      id="report-description"
+                      name="description"
+                      class="form-textarea"
+                      rows="4"
+                      placeholder="Jelaskan kondisi kerusakan, dampak bagi warga, dan patokan terdekat..."
+                      maxlength="1000"
+                      required
+                    ></textarea>
+                    <div class="field-footer">
+                      <span id="error-description" class="field-error" role="alert"></span>
+                      <span id="desc-char-count" class="field-hint tabular-nums">0 / 1000 karakter</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group form-full">
+                    <label for="report-photo" class="form-label">Foto Bukti (Opsional)</label>
+                    <div id="photo-dropzone" class="upload-dropzone">
+                      <input
+                        type="file"
+                        id="report-photo"
+                        name="photo"
+                        accept="image/jpeg,image/png,image/webp"
+                        class="upload-input"
+                      />
+                      <div id="upload-placeholder" class="upload-placeholder">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                          <circle cx="8.5" cy="8.5" r="1.5" />
+                          <polyline points="21 15 16 10 5 21" />
+                        </svg>
+                        <p class="upload-title">Klik atau seret foto ke area ini</p>
+                        <p class="upload-hint">Format JPG, PNG, atau WEBP · Maksimal 2 MB</p>
+                      </div>
+                      <div id="upload-preview-wrap" class="upload-preview-wrap hidden">
+                        <img id="upload-preview-img" src="" alt="Pratinjau foto bukti laporan" />
+                        <div class="upload-preview-bar">
+                          <span id="upload-file-meta" class="upload-file-meta"></span>
+                          <button type="button" id="remove-photo-btn" class="btn btn-danger-outline btn-sm">
+                            Hapus Foto
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <span id="error-photo" class="field-error" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" id="reset-form-btn" class="btn btn-secondary">Reset Formulir</button>
+                  <button type="submit" class="btn btn-primary">Kirim Laporan</button>
+                </div>
+              </form>
+
+              <aside class="panel-card guide-card" aria-label="Panduan Pelaporan">
+                <h3 class="panel-title">Panduan Pengisian</h3>
+                <ol class="guide-list">
+                  <li>
+                    <strong>Judul Singkat &amp; Jelas:</strong> Sebutkan inti masalah dan area utama agar mudah ditelusuri.
+                  </li>
+                  <li>
+                    <strong>Lokasi Spesifik:</strong> Cantumkan nama jalan, nomor bangunan, atau patokan terdekat.
+                  </li>
+                  <li>
+                    <strong>Foto Bukti Nyata:</strong> Unggah gambar yang memperlihatkan kondisi fasilitas secara jelas. Foto otomatis dikompresi agar hemat ruang penyimpanan lokal.
+                  </li>
+                  <li>
+                    <strong>Pantau Status:</strong> Setiap laporan otomatis berstatus <em>Menunggu</em> dan dapat ditindaklanjuti melalui Panel Admin.
+                  </li>
+                </ol>
+              </aside>
+            </div>
+          </section>
+
+          <section id="view-daftar-laporan" class="view-section" aria-labelledby="list-heading">
+            <div class="page-header">
+              <div>
+                <h2 id="list-heading" class="page-title">Daftar Laporan</h2>
+                <p class="page-subtitle">Telusuri, saring, dan pantau status seluruh laporan fasilitas umum.</p>
+              </div>
+              <div class="page-actions">
+                <div class="segmented-control" role="group" aria-label="Mode tampilan daftar">
+                  <button type="button" id="view-mode-table" class="segmented-btn active" data-mode="table">
+                    Tabel
+                  </button>
+                  <button type="button" id="view-mode-cards" class="segmented-btn" data-mode="cards">
+                    Kartu
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card toolbar-card">
+              <div class="toolbar-grid">
+                <div class="search-field">
+                  <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input
+                    type="search"
+                    id="filter-search"
+                    class="form-input search-input"
+                    placeholder="Cari ID, judul, atau lokasi laporan..."
+                    aria-label="Cari laporan"
+                  />
+                </div>
+
+                <select id="filter-category" class="form-select" aria-label="Filter berdasarkan kategori">
+                  <option value="all">Semua Kategori</option>
+                  <option value="Jalan Rusak">Jalan Rusak</option>
+                  <option value="Lampu Jalan Mati">Lampu Jalan Mati</option>
+                  <option value="Sampah Menumpuk">Sampah Menumpuk</option>
+                  <option value="Drainase Tersumbat">Drainase Tersumbat</option>
+                  <option value="Fasilitas Umum Rusak">Fasilitas Umum Rusak</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+
+                <select id="filter-status" class="form-select" aria-label="Filter berdasarkan status">
+                  <option value="all">Semua Status</option>
+                  <option value="Menunggu">Menunggu</option>
+                  <option value="Diverifikasi">Diverifikasi</option>
+                  <option value="Sedang Diproses">Sedang Diproses</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+
+                <select id="filter-sort" class="form-select" aria-label="Urutkan berdasarkan tanggal">
+                  <option value="newest">Terbaru</option>
+                  <option value="oldest">Terlama</option>
+                </select>
+              </div>
+
+              <div class="toolbar-meta">
+                <span id="list-result-count" class="result-count tabular-nums">Menampilkan 0 laporan</span>
+                <button type="button" id="clear-filters-btn" class="link-btn hidden">Reset Filter</button>
+              </div>
+            </div>
+
+            <div id="reports-list-container"></div>
+          </section>
+
+          <section id="view-detail-laporan" class="view-section" aria-labelledby="detail-title">
+            <div class="page-header">
+              <div class="detail-back-row">
+                <button type="button" id="detail-back-btn" class="btn btn-secondary btn-sm">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12" />
+                    <polyline points="12 19 5 12 12 5" />
+                  </svg>
+                  <span>Kembali</span>
+                </button>
+              </div>
+            </div>
+            <div id="detail-report-container"></div>
+          </section>
+
+          <section id="view-statistik" class="view-section" aria-labelledby="stats-heading">
+            <div class="page-header">
+              <div>
+                <h2 id="stats-heading" class="page-title">Statistik &amp; Analisis</h2>
+                <p class="page-subtitle">Ringkasan data pelaporan fasilitas umum secara menyeluruh.</p>
+              </div>
+            </div>
+
+            <div id="stats-summary-grid" class="kpi-grid"></div>
+
+            <div class="dashboard-grid">
+              <section class="panel-card" aria-labelledby="stats-cat-title">
+                <div class="panel-header">
+                  <div>
+                    <h3 id="stats-cat-title" class="panel-title">Rincian per Kategori</h3>
+                    <p class="panel-subtitle">Jumlah dan persentase tiap kategori laporan</p>
+                  </div>
+                </div>
+                <div id="stats-category-chart" class="chart-box"></div>
+              </section>
+
+              <section class="panel-card" aria-labelledby="stats-status-title">
+                <div class="panel-header">
+                  <div>
+                    <h3 id="stats-status-title" class="panel-title">Distribusi Status</h3>
+                    <p class="panel-subtitle">Komposisi laporan berdasarkan status penyelesaian</p>
+                  </div>
+                </div>
+                <div id="stats-status-donut" class="chart-box"></div>
+              </section>
+            </div>
+
+            <div class="dashboard-grid">
+              <section class="panel-card" aria-labelledby="stats-timeline-title">
+                <div class="panel-header">
+                  <div>
+                    <h3 id="stats-timeline-title" class="panel-title">Tren Laporan Masuk</h3>
+                    <p class="panel-subtitle">Rekap jumlah laporan berdasarkan tanggal dibuat</p>
+                  </div>
+                </div>
+                <div id="stats-timeline-chart" class="chart-box"></div>
+              </section>
+
+              <section class="panel-card" aria-labelledby="stats-locations-title">
+                <div class="panel-header">
+                  <div>
+                    <h3 id="stats-locations-title" class="panel-title">Lokasi Dilaporkan</h3>
+                    <p class="panel-subtitle">Ringkasan sebaran lokasi kejadian terbaru</p>
+                  </div>
+                </div>
+                <div id="stats-locations-list"></div>
+              </section>
+            </div>
+          </section>
+
+          <section id="view-admin" class="view-section" aria-labelledby="admin-heading">
+            <div id="admin-login-screen" class="auth-wrapper">
+              <div class="panel-card auth-card">
+                <div class="auth-header">
+                  <span class="auth-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </span>
+                  <h2 id="admin-heading" class="page-title">Masuk Panel Admin</h2>
+                  <p class="page-subtitle">
+                    Akses simulasi pengelola untuk memverifikasi, memperbarui status, memberi catatan, atau menghapus laporan.
+                  </p>
+                </div>
+
+                <div class="demo-credentials-box">
+                  <div class="demo-cred-row">
+                    <span>Username Demo:</span>
+                    <code>admin</code>
+                  </div>
+                  <div class="demo-cred-row">
+                    <span>Kata Sandi Demo:</span>
+                    <code>admin123</code>
+                  </div>
+                  <button type="button" id="fill-demo-admin-btn" class="btn btn-secondary btn-sm">
+                    Isi Kredensial Demo
+                  </button>
+                </div>
+
+                <form id="admin-login-form" class="auth-form" novalidate>
+                  <div class="form-group">
+                    <label for="admin-username" class="form-label">Username</label>
+                    <input
+                      type="text"
+                      id="admin-username"
+                      class="form-input"
+                      placeholder="Masukkan username admin"
+                      autocomplete="username"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-password" class="form-label">Kata Sandi</label>
+                    <input
+                      type="password"
+                      id="admin-password"
+                      class="form-input"
+                      placeholder="Masukkan kata sandi"
+                      autocomplete="current-password"
+                      required
+                    />
+                  </div>
+                  <p id="admin-login-error" class="field-error" role="alert"></p>
+                  <button type="submit" class="btn btn-primary btn-full">Masuk ke Panel Admin</button>
+                </form>
+              </div>
+            </div>
+
+            <div id="admin-workspace" class="hidden">
+              <div class="page-header">
+                <div>
+                  <h2 class="page-title">Panel Admin Pengelola</h2>
+                  <p class="page-subtitle">
+                    Kelola status penanganan, berikan catatan tindak lanjut, atau hapus laporan.
+                  </p>
+                </div>
+                <div class="page-actions">
+                  <button type="button" id="admin-logout-btn" class="btn btn-secondary">
+                    Keluar Admin
+                  </button>
+                </div>
+              </div>
+
+              <div class="panel-card toolbar-card">
+                <div class="toolbar-grid toolbar-grid-admin">
+                  <div class="search-field">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input
+                      type="search"
+                      id="admin-search"
+                      class="form-input search-input"
+                      placeholder="Cari ID atau judul laporan..."
+                      aria-label="Cari laporan di panel admin"
+                    />
+                  </div>
+
+                  <select id="admin-filter-status" class="form-select" aria-label="Filter status admin">
+                    <option value="all">Semua Status</option>
+                    <option value="Menunggu">Menunggu</option>
+                    <option value="Diverifikasi">Diverifikasi</option>
+                    <option value="Sedang Diproses">Sedang Diproses</option>
+                    <option value="Selesai">Selesai</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="admin-reports-container"></div>
+            </div>
+          </section>
+
+          <section id="view-pengaturan" class="view-section" aria-labelledby="settings-heading">
+            <div class="page-header">
+              <div>
+                <h2 id="settings-heading" class="page-title">Pengaturan Profil</h2>
+                <p class="page-subtitle">Sesuaikan identitas pengguna demo yang tampil pada aplikasi dan laporan baru.</p>
+              </div>
+            </div>
+
+            <div class="settings-grid">
+              <form id="settings-form" class="panel-card report-form" novalidate>
+                <div class="settings-profile-banner">
+                  <span id="settings-avatar-preview" class="avatar-circle avatar-lg">WP</span>
+                  <div>
+                    <h3 id="settings-name-preview" class="panel-title">Warga Peduli</h3>
+                    <p id="settings-meta-preview" class="panel-subtitle">Pelapor Demo · Belum ada wilayah</p>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group form-full">
+                    <label for="setting-name" class="form-label">
+                      Nama Pengguna <span class="required-mark">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="setting-name"
+                      class="form-input"
+                      placeholder="Nama lengkap atau nama panggilan"
+                      maxlength="60"
+                      required
+                    />
+                    <span id="error-setting-name" class="field-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="setting-email" class="form-label">Email Kontak (Opsional)</label>
+                    <input
+                      type="email"
+                      id="setting-email"
+                      class="form-input"
+                      placeholder="nama@contoh.id"
+                      maxlength="80"
+                    />
+                    <span id="error-setting-email" class="field-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="setting-neighborhood" class="form-label">Wilayah / Kelurahan</label>
+                    <input
+                      type="text"
+                      id="setting-neighborhood"
+                      class="form-input"
+                      placeholder="Contoh: Kel. Sukamaju"
+                      maxlength="80"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+                </div>
+              </form>
+
+              <aside class="panel-card session-card">
+                <h3 class="panel-title">Sesi Demo</h3>
+                <p class="panel-subtitle">
+                  Keluar dari sesi demo saat ini untuk mengatur ulang profil aktif ke tamu atau mengakhiri sesi admin. Laporan yang sudah Anda buat tetap tersimpan di LocalStorage.
+                </p>
+                <div class="session-status-list">
+                  <div class="session-status-item">
+                    <span>Tema Tampilan</span>
+                    <div class="segmented-control" role="group" aria-label="Pilih tema tampilan">
+                      <button type="button" id="theme-light-btn" class="segmented-btn active" data-theme-choice="light">
+                        Terang
+                      </button>
+                      <button type="button" id="theme-dark-btn" class="segmented-btn" data-theme-choice="dark">
+                        Gelap
+                      </button>
+                    </div>
+                  </div>
+                  <div class="session-status-item">
+                    <span>Status Sesi Pengguna</span>
+                    <strong id="session-user-status">Aktif</strong>
+                  </div>
+                  <div class="session-status-item">
+                    <span>Status Sesi Admin</span>
+                    <strong id="session-admin-status">Tidak Aktif</strong>
+                  </div>
+                </div>
+                <div class="session-actions">
+                  <button type="button" id="demo-logout-btn" class="btn btn-danger-outline btn-full">
+                    Logout Demo
+                  </button>
+                  <button type="button" id="demo-login-again-btn" class="btn btn-secondary btn-full hidden">
+                    Masuk Kembali sebagai Pengguna Demo
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="modal-card">
+        <h3 id="confirm-modal-title" class="modal-title">Konfirmasi Hapus</h3>
+        <p id="confirm-modal-message" class="modal-message">
+          Apakah Anda yakin ingin menghapus laporan ini? Tindakan ini tidak dapat dibatalkan.
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="confirm-cancel-btn" class="btn btn-secondary">Batal</button>
+          <button type="button" id="confirm-accept-btn" class="btn btn-danger">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="lightbox-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Pratinjau Foto Bukti">
+      <div class="lightbox-card">
+        <button type="button" id="lightbox-close-btn" class="icon-btn lightbox-close" aria-label="Tutup pratinjau foto">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <img id="lightbox-img" src="" alt="Foto bukti laporan ukuran penuh" />
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
